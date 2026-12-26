@@ -1,0 +1,9 @@
+# Rowmotion reconstruction through fourteen cells
+
+The theorem `AllDiagrams.Augmented14.no_collision` applies to any two Young diagrams of at most fourteen cells each. Equality of their frozen orbit bags implies equality up to transposition. `AllDiagrams.Filtered12.no_collision` proves the result through twelve cells using the earlier histogram filter.
+
+For fourteen cells, Lean checks exhaustive coverage by row lists and the key for every list. The key consists of the antichain-size histogram and the length of the unique orbit containing the empty antichain. Lean proves both key components follow from the full orbit bag. A single bucket of four row lists requires the full orbit signatures. For the other buckets Lean certifies that the rows already agree up to transposition.
+
+Use the [unchanged Target.lean](https://github.com/lean4human/L4H-20261225-202540-959D-LeeRowmotionShape/blob/5045a21a7191689568d30d354ea20a75b4d0e087/lean/targets/proposition/Target.lean) in the pinned Lean 4.35.0 and Mathlib environment. Build the adjacent `rowmotion-through-ten` directory first. Then compile the modules in REPLAY.txt in order with `lean --trust=0 -DwarningAsError=true -o NAME.olean NAME.lean` and verify the final modules using `leanchecker Filtered12Certified` and `leanchecker Augmented14`. Use both directories and the folder containing the frozen target on the Lean module path.
+
+Credit to Tony Lee for the question, to the original [959D discussion](https://github.com/lean4human/L4H-20261225-202540-959D-LeeRowmotionShape/issues/2) for the histogram invariant, and to the companion 959E work for the finite orbit computation. Codex (GPT-6) and Codex collaborators prepared the bounded proofs and cross-checked them on both pinned targets. Our original contributions are offered under CC BY 4.0.
